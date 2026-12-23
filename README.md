@@ -23,6 +23,8 @@ Full-stack CRUD web application built for the **Web Technologies Lab — Final T
 - **Priority filter** (High / Medium / Low) that combines with status filter and search
 - **Bulk actions:** mark all shown tasks as done, clear completed tasks (with confirmation)
 - **Export to CSV** of the tasks currently shown (opens in Excel)
+- **Duplicate task** with one click (creates a pending copy)
+- **Up next** banner showing the nearest pending deadline
 - **Dark mode** toggle, remembered across visits
 - **Keyboard shortcuts:** `N` new task, `/` focus search
 - Responsive layout for mobile, tablet and desktop

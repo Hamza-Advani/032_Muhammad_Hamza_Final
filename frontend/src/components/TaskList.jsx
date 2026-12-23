@@ -1,7 +1,7 @@
 import TaskCard from "./TaskCard.jsx";
 import { ClipboardIcon, SearchIcon } from "./Icons.jsx";
 
-export default function TaskList({ tasks, hasAnyTasks, onToggle, onEdit, onDelete, onAddTask, onClearFilters }) {
+export default function TaskList({ tasks, hasAnyTasks, onToggle, onEdit, onDelete, onDuplicate, onAddTask, onClearFilters }) {
   if (!hasAnyTasks) {
     return (
       <div className="empty">
@@ -27,7 +27,8 @@ export default function TaskList({ tasks, hasAnyTasks, onToggle, onEdit, onDelet
   return (
     <div className="task-grid">
       {tasks.map((task) => (
-        <TaskCard key={task.id} task={task} onToggle={onToggle} onEdit={onEdit} onDelete={onDelete} />
+        <TaskCard key={task.id} task={task} onToggle={onToggle} onEdit={onEdit} onDelete={onDelete}
+              onDuplicate={onDuplicate} />
       ))}
     </div>
   );

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { describeDueDate } from "../utils/taskUtils.js";
-import { CalendarIcon, CheckIcon, EditIcon, TrashIcon } from "./Icons.jsx";
+import { CalendarIcon, CheckIcon, CopyIcon, EditIcon, TrashIcon } from "./Icons.jsx";
 
-export default function TaskCard({ task, onToggle, onEdit, onDelete }) {
+export default function TaskCard({ task, onToggle, onEdit, onDelete, onDuplicate }) {
   const [toggling, setToggling] = useState(false);
   const isDone = task.status === "Done";
   const due = describeDueDate(task);
@@ -56,6 +56,9 @@ export default function TaskCard({ task, onToggle, onEdit, onDelete }) {
           </span>
         </span>
         <div className="task-card__actions">
+          <button type="button" className="icon-btn" onClick={() => onDuplicate(task)} aria-label={`Duplicate "${task.title}"`} title="Duplicate">
+            <CopyIcon width={16} height={16} />
+          </button>
           <button type="button" className="icon-btn" onClick={() => onEdit(task)} aria-label={`Edit "${task.title}"`} title="Edit">
             <EditIcon width={16} height={16} />
           </button>

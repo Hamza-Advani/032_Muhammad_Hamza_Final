@@ -95,6 +95,16 @@ export default function DashboardPage() {
     }
   }
 
+  async function handleDuplicate(task) {
+    try {
+      const { title, description, priority, dueDate } = task;
+      await addTask({ title: `${title} (copy)`.slice(0, 100), description, priority, dueDate, status: "Pending" });
+      showToast("Task duplicated");
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  }
+
   async function handleDelete() {
     await deleteTask(taskToDelete.id);
     setTaskToDelete(null);
@@ -197,6 +207,7 @@ export default function DashboardPage() {
               onToggle={handleToggle}
               onEdit={(task) => setFormState({ mode: "edit", task })}
               onDelete={setTaskToDelete}
+              onDuplicate={handleDuplicate}
               onAddTask={openCreate}
               onClearFilters={() => {
                 setSearch("");
