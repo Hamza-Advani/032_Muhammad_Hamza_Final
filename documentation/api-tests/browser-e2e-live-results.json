@@ -22,12 +22,22 @@
       "detail": "pending = 7"
     },
     {
+      "name": "Up next banner shows the nearest pending deadline",
+      "ok": true,
+      "detail": "E2E Database assignment 87805"
+    },
+    {
       "name": "One-click toggle marks a task Done and updates the counter",
       "ok": true,
       "detail": "pending 7 -> 6"
     },
     {
       "name": "Toggle back to Pending",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Duplicate creates a copy of a task (POST)",
       "ok": true,
       "detail": ""
     },
@@ -48,6 +58,36 @@
     },
     {
       "name": "Edit task (pre-filled form, update via PUT)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Priority filter shows only tasks of the chosen priority",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Keyboard shortcuts: N opens the new-task form, / focuses search",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Export CSV downloads the shown tasks",
+      "ok": true,
+      "detail": "tasks-2026-12-23.csv, 4 rows"
+    },
+    {
+      "name": "Bulk action: mark all shown tasks as done",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Clear completed asks for confirmation (cancelled to keep data)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Dark mode toggle is applied and remembered after reload",
       "ok": true,
       "detail": ""
     },
@@ -98,5 +138,5 @@
   "failedRequests": [
     "GET https://032-muhammad-hamza-api.vercel.app/api/tasks net::ERR_FAILED"
   ],
-  "at": "2026-12-23T05:43:10.917Z"
+  "at": "2026-12-23T06:22:39.423Z"
 }

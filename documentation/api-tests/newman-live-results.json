@@ -2,7 +2,7 @@
   "collection": {
     "item": [
       {
-        "id": "810cf2fc-c3ff-4327-b978-5f481d91deab",
+        "id": "fcba4693-d0d6-4610-98ff-f203fdc2aec6",
         "name": "Health check",
         "request": {
           "url": {
@@ -23,20 +23,20 @@
           {
             "listen": "test",
             "script": {
-              "id": "013c66fe-53ea-4b59-9d2d-9fee528cf873",
+              "id": "b417d25a-101b-4df9-b60f-10afb8088472",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
                 "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
                 "pm.test(\"Database connected\", () => pm.expect(pm.response.json().database).to.eql(\"connected\"));"
               ],
-              "_lastExecutionId": "6d61c7f8-86fc-446b-a500-9e2b0b9fec46"
+              "_lastExecutionId": "79994e11-a5c4-40fa-b725-3dcd585832bd"
             }
           }
         ]
       },
       {
-        "id": "b44256bc-1bf0-4506-9e30-cf46b1cf3920",
+        "id": "a6566e6b-dfd9-4047-840e-3b1fe0e4526a",
         "name": "POST create task (valid) → 201",
         "request": {
           "url": {
@@ -72,7 +72,7 @@
           {
             "listen": "test",
             "script": {
-              "id": "b5c5cb1d-ff73-4df5-90b1-50954138b0f3",
+              "id": "0a2328c1-c1bd-48c5-94f1-f1d64b99c320",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"Status code is 201\", () => pm.response.to.have.status(201));",
@@ -81,13 +81,13 @@
                 "pm.test(\"Returns the created task with an id\", () => { pm.expect(body.data.id).to.be.a(\"string\"); pm.expect(body.data.title).to.eql(\"Postman test: Web Tech lab report\"); });",
                 "pm.collectionVariables.set(\"taskId\", body.data.id);"
               ],
-              "_lastExecutionId": "edf49e82-a911-4e51-a3bc-fe428893762f"
+              "_lastExecutionId": "728e329f-996d-4122-af68-7b54cde6b992"
             }
           }
         ]
       },
       {
-        "id": "94add68f-f80e-434c-b3e8-bb1786153e86",
+        "id": "8ffdd8c5-d4e2-4f3c-9335-9fd24e23b233",
         "name": "POST create task (missing title) → 400",
         "request": {
           "url": {
@@ -123,20 +123,20 @@
           {
             "listen": "test",
             "script": {
-              "id": "abb730ec-9428-4fc3-a077-76253f7821f6",
+              "id": "b842d2ee-888a-49a7-b7f1-e60874541927",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"Status code is 400\", () => pm.response.to.have.status(400));",
                 "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
                 "pm.test(\"Explains the problem\", () => pm.expect(pm.response.json().message).to.eql(\"Title is required\"));"
               ],
-              "_lastExecutionId": "36519489-d653-46ce-b79f-2461b79cc858"
+              "_lastExecutionId": "23340fbf-a92d-4150-990f-3132f8a1193a"
             }
           }
         ]
       },
       {
-        "id": "606cb3b2-fb3c-4c9a-b6a3-9c3c9e0c0420",
+        "id": "b7d01f7e-0de7-4ccb-8d2f-7eba65f70456",
         "name": "POST create task (invalid priority & date) → 400",
         "request": {
           "url": {
@@ -172,20 +172,20 @@
           {
             "listen": "test",
             "script": {
-              "id": "e5bf0f50-aa1a-4129-99c5-43196a912234",
+              "id": "1fac6705-b7d1-484d-aed9-731afff2ff64",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"Status code is 400\", () => pm.response.to.have.status(400));",
                 "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
                 "pm.test(\"Lists field errors\", () => { const e = pm.response.json().errors; pm.expect(e).to.have.property(\"priority\"); pm.expect(e).to.have.property(\"dueDate\"); });"
               ],
-              "_lastExecutionId": "a6815534-bcbd-47e6-84b4-7224a82ea0d5"
+              "_lastExecutionId": "bf6522a3-0842-48a5-94f7-5dae8b64f12a"
             }
           }
         ]
       },
       {
-        "id": "8c2b74e5-e837-4b6b-9c30-4e177eca5c30",
+        "id": "473c9b04-a08c-4531-a140-3c09103593c8",
         "name": "GET all tasks → 200",
         "request": {
           "url": {
@@ -206,20 +206,124 @@
           {
             "listen": "test",
             "script": {
-              "id": "a1503444-5754-40ee-ae19-e35e56e442b6",
+              "id": "c06a3702-a212-4120-9687-6b9abc182907",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
                 "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
                 "pm.test(\"Contains the created task\", () => pm.expect(pm.response.json().data.map(t => t.id)).to.include(pm.collectionVariables.get(\"taskId\")));"
               ],
-              "_lastExecutionId": "092c1310-4c18-4480-abe0-a3d9e0c0dd71"
+              "_lastExecutionId": "a18ffeb2-bfda-478c-abe4-a04865a278cd"
             }
           }
         ]
       },
       {
-        "id": "f8318332-90cc-4c3e-8c43-d7457e0f5d81",
+        "id": "e643a824-ad90-47b1-aa11-6a183af5d388",
+        "name": "GET tasks filtered by status, priority and search → 200",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "tasks?status=Pending&priority=High&search=Postman"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "6b4cae4a-16df-4c1c-8e43-b0ca5757fd0b",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+                "pm.test(\"Every result matches the filters\", () => pm.response.json().data.forEach(t => { pm.expect(t.status).to.eql(\"Pending\"); pm.expect(t.priority).to.eql(\"High\"); }));",
+                "pm.test(\"Contains the created task\", () => pm.expect(pm.response.json().data.map(t => t.id)).to.include(pm.collectionVariables.get(\"taskId\")));"
+              ],
+              "_lastExecutionId": "bea897d7-ec49-41bc-90dd-5dacf464f5c9"
+            }
+          }
+        ]
+      },
+      {
+        "id": "23768c09-ef8a-4805-8ba8-096d9f40c323",
+        "name": "GET tasks with invalid filter → 400",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "tasks?status=Started"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "c1801047-86d6-44db-8703-96194b4e34c6",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Status code is 400\", () => pm.response.to.have.status(400));",
+                "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+                "pm.test(\"Explains the filter problem\", () => pm.expect(pm.response.json().message).to.include(\"status filter\"));"
+              ],
+              "_lastExecutionId": "61ec792a-906f-4a6d-96e9-8d910947bf30"
+            }
+          }
+        ]
+      },
+      {
+        "id": "218d8812-7882-4a78-b62e-e8d35b762da7",
+        "name": "GET task statistics → 200",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "tasks",
+              "stats"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "2699128f-e926-472e-95f4-8c821ad87828",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+                "pm.test(\"Has counts\", () => { const d = pm.response.json().data; pm.expect(d.total).to.eql(d.pending + d.done); pm.expect(d).to.have.property(\"completionRate\"); });"
+              ],
+              "_lastExecutionId": "417da71b-760e-4657-96c7-d0d488549877"
+            }
+          }
+        ]
+      },
+      {
+        "id": "e5bcb384-87a3-4c19-9377-4be74cc6da4a",
         "name": "GET task by id → 200",
         "request": {
           "url": {
@@ -241,20 +345,20 @@
           {
             "listen": "test",
             "script": {
-              "id": "a284472b-59cd-434c-87cf-4743d89189ed",
+              "id": "9cecfa9a-dfd3-421c-b246-684ac720a931",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
                 "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
                 "pm.test(\"Returns the requested task\", () => pm.expect(pm.response.json().data.id).to.eql(pm.collectionVariables.get(\"taskId\")));"
               ],
-              "_lastExecutionId": "a5b9cf6f-4a16-4c1e-8739-01d6f4d4970a"
+              "_lastExecutionId": "49ede6b2-6453-4b52-bfe6-6f289887f50e"
             }
           }
         ]
       },
       {
-        "id": "4696d4c3-94bb-424b-b68a-bd019acca8a3",
+        "id": "37f1268a-5def-4d36-a1ab-890a54fd44ba",
         "name": "GET task by id (not found) → 404",
         "request": {
           "url": {
@@ -276,20 +380,20 @@
           {
             "listen": "test",
             "script": {
-              "id": "f50476cd-1169-42ee-bacc-8ea37b38f715",
+              "id": "8a5d5153-09af-4377-a092-700169b206fd",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"Status code is 404\", () => pm.response.to.have.status(404));",
                 "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
                 "pm.test(\"Message is 'Task not found'\", () => pm.expect(pm.response.json().message).to.eql(\"Task not found\"));"
               ],
-              "_lastExecutionId": "55e062c5-3ab5-4c84-99fb-5135d21eb2f7"
+              "_lastExecutionId": "0313e987-5c72-4d67-bc56-dd66efbec551"
             }
           }
         ]
       },
       {
-        "id": "e5fc7de2-5ad3-46ce-8e26-a27ae173aa63",
+        "id": "81691fee-1257-4fcf-b682-81e65388e314",
         "name": "PUT update task → 200",
         "request": {
           "url": {
@@ -326,20 +430,20 @@
           {
             "listen": "test",
             "script": {
-              "id": "9ea6af63-8243-4db9-843c-83ff625f3ae0",
+              "id": "aad459be-3be5-4ab6-9126-c9eacc2c275f",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
                 "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
                 "pm.test(\"Fields were updated\", () => { const t = pm.response.json().data; pm.expect(t.status).to.eql(\"Done\"); pm.expect(t.priority).to.eql(\"Medium\"); });"
               ],
-              "_lastExecutionId": "c452154a-1b43-4eec-896b-0ab898deb29e"
+              "_lastExecutionId": "73c06602-5b56-47ce-93dc-51aecbcce7c3"
             }
           }
         ]
       },
       {
-        "id": "02acc7be-6028-4efc-92e2-30bc450ed158",
+        "id": "8ad1bad8-5668-4e5c-ad3f-72250f7e9296",
         "name": "PUT update task (invalid status) → 400",
         "request": {
           "url": {
@@ -376,19 +480,19 @@
           {
             "listen": "test",
             "script": {
-              "id": "3b1c2b62-8bdd-4880-95db-eacb90dfffc0",
+              "id": "65c43c62-be4f-461d-9681-84036218a757",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"Status code is 400\", () => pm.response.to.have.status(400));",
                 "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
               ],
-              "_lastExecutionId": "e2ee2955-bb5e-414f-b23b-05fee7ad69e9"
+              "_lastExecutionId": "c208ae46-a608-4a87-9148-6b71c6947682"
             }
           }
         ]
       },
       {
-        "id": "39093f3e-8556-4071-b7b6-b4029f60fb63",
+        "id": "f554bce0-542b-4bb3-8abb-88d01f798bbb",
         "name": "PUT update task (not found) → 404",
         "request": {
           "url": {
@@ -425,19 +529,19 @@
           {
             "listen": "test",
             "script": {
-              "id": "7f1bb0f2-694a-4974-9c2c-27bad17726d3",
+              "id": "a78af50b-b59a-4480-a9ba-6981b5d920b0",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"Status code is 404\", () => pm.response.to.have.status(404));",
                 "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
               ],
-              "_lastExecutionId": "508c7286-8f8f-4a75-8d9f-a8693baeeccc"
+              "_lastExecutionId": "c68362cc-4355-4709-928d-cf327a5c671e"
             }
           }
         ]
       },
       {
-        "id": "ac7bba01-7780-433e-931e-08c99b15e48a",
+        "id": "338ee42a-f71f-4017-8279-4693c9a2e61a",
         "name": "DELETE task → 200",
         "request": {
           "url": {
@@ -459,20 +563,20 @@
           {
             "listen": "test",
             "script": {
-              "id": "b52bef0c-e8bb-4248-af55-23eac1c0d2d0",
+              "id": "ae38ed08-7a0d-49f2-9634-a4f5cecd0f2c",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
                 "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
                 "pm.test(\"Confirms deletion\", () => pm.expect(pm.response.json().message).to.eql(\"Task deleted successfully\"));"
               ],
-              "_lastExecutionId": "eddd5681-003e-4de9-8ee5-4df2fa8ce119"
+              "_lastExecutionId": "e37eaaa2-1441-42b2-b876-04ffd127e70e"
             }
           }
         ]
       },
       {
-        "id": "30543b93-a3cc-4340-82bd-75529c68069a",
+        "id": "9a90e4ed-839a-4e24-bfa3-dab0550a4fca",
         "name": "GET deleted task → 404",
         "request": {
           "url": {
@@ -494,19 +598,19 @@
           {
             "listen": "test",
             "script": {
-              "id": "7145996b-e752-4a9b-95ca-711abebca543",
+              "id": "a9d91188-8c05-452f-aac2-93129c38ab66",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"Status code is 404\", () => pm.response.to.have.status(404));",
                 "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
               ],
-              "_lastExecutionId": "c2793377-3ecf-4a54-bb89-405bd3703b4c"
+              "_lastExecutionId": "a9a10bcc-ab98-4a5c-83f9-bdf7fb1a639a"
             }
           }
         ]
       },
       {
-        "id": "13f8d10e-5c95-4c5e-bdd0-11691fa61f73",
+        "id": "9fed7274-427f-40c7-9f7e-9055d313071d",
         "name": "DELETE task (not found) → 404",
         "request": {
           "url": {
@@ -528,13 +632,13 @@
           {
             "listen": "test",
             "script": {
-              "id": "34d5aa94-cc00-4133-bea8-8f9455c5a16a",
+              "id": "1bc32ec2-41fe-4196-bdc0-52185268d526",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"Status code is 404\", () => pm.response.to.have.status(404));",
                 "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
               ],
-              "_lastExecutionId": "f4129d00-e711-4702-9af4-0af4fd564d52"
+              "_lastExecutionId": "89a1ab2a-8dc7-4b90-bbe2-252650ed27fb"
             }
           }
         ]
@@ -559,8 +663,8 @@
       }
     ],
     "info": {
-      "_postman_id": "b76fe7ec-c3f0-4a03-a5c3-4dea4d2e0d0c",
-      "name": "Student Task Tracker API — 032 Muhammad Hamza",
+      "_postman_id": "c719a689-2883-43ea-a170-3cc1d3622005",
+      "name": "Student Task Tracker API — Muhammad Hamza (2622-4CS-032)",
       "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
       "description": {
         "content": "CRUD lifecycle and error cases for /api/tasks. Run in order: the create request stores {{taskId}} for the following requests.",
@@ -569,7 +673,7 @@
     }
   },
   "environment": {
-    "id": "f151c1ce-8d29-4ac9-936b-14d6113844d2",
+    "id": "8cc6dc27-2455-4855-b531-ebc542278b97",
     "values": [
       {
         "type": "any",
@@ -579,7 +683,7 @@
     ]
   },
   "globals": {
-    "id": "186621f8-58f0-4277-9270-0f692dce6384",
+    "id": "79bf061c-822b-43f2-8896-e41e22a58720",
     "values": []
   },
   "run": {
@@ -590,37 +694,37 @@
         "failed": 0
       },
       "items": {
-        "total": 13,
+        "total": 16,
         "pending": 0,
         "failed": 0
       },
       "scripts": {
-        "total": 13,
+        "total": 16,
         "pending": 0,
         "failed": 0
       },
       "prerequests": {
-        "total": 13,
+        "total": 16,
         "pending": 0,
         "failed": 0
       },
       "requests": {
-        "total": 13,
+        "total": 16,
         "pending": 0,
         "failed": 0
       },
       "tests": {
-        "total": 13,
+        "total": 16,
         "pending": 0,
         "failed": 0
       },
       "assertions": {
-        "total": 35,
+        "total": 45,
         "pending": 0,
         "failed": 0
       },
       "testScripts": {
-        "total": 13,
+        "total": 16,
         "pending": 0,
         "failed": 0
       },
@@ -631,10 +735,10 @@
       }
     },
     "timings": {
-      "responseAverage": 996,
-      "responseMin": 359,
-      "responseMax": 2861,
-      "responseSd": 611.8940330582639,
+      "responseAverage": 824.75,
+      "responseMin": 326,
+      "responseMax": 2699,
+      "responseSd": 535.8433189841971,
       "dnsAverage": 0,
       "dnsMin": 0,
       "dnsMax": 0,
@@ -643,25 +747,25 @@
       "firstByteMin": 0,
       "firstByteMax": 0,
       "firstByteSd": 0,
-      "started": 1798003702726,
-      "completed": 1798003716117
+      "started": 1798005505268,
+      "completed": 1798005518825
     },
     "executions": [
       {
         "cursor": {
           "position": 0,
           "iteration": 0,
-          "length": 13,
+          "length": 16,
           "cycles": 1,
           "empty": false,
           "eof": false,
           "bof": true,
           "cr": false,
-          "ref": "d434441b-9029-4cf8-8791-bc3c30981a4f",
-          "httpRequestId": "83d7e6ce-1114-46b7-9acc-f7279454e492"
+          "ref": "d2ed557b-9ad0-4c15-8154-8c2078894736",
+          "httpRequestId": "e4725e4b-05a4-45f1-8895-209b603280e8"
         },
         "item": {
-          "id": "810cf2fc-c3ff-4327-b978-5f481d91deab",
+          "id": "fcba4693-d0d6-4610-98ff-f203fdc2aec6",
           "name": "Health check",
           "request": {
             "url": {
@@ -682,14 +786,14 @@
             {
               "listen": "test",
               "script": {
-                "id": "013c66fe-53ea-4b59-9d2d-9fee528cf873",
+                "id": "b417d25a-101b-4df9-b60f-10afb8088472",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
                   "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
                   "pm.test(\"Database connected\", () => pm.expect(pm.response.json().database).to.eql(\"connected\"));"
                 ],
-                "_lastExecutionId": "6d61c7f8-86fc-446b-a500-9e2b0b9fec46"
+                "_lastExecutionId": "79994e11-a5c4-40fa-b725-3dcd585832bd"
               }
             }
           ]
@@ -727,7 +831,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "1c69b2a0-8545-4cb2-b812-155a2aff70c9",
+              "value": "521b4eaa-e516-438b-b3dc-a25ef7aa49d7",
               "system": true
             },
             {
@@ -749,7 +853,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "9a4495cf-700b-4d32-89e2-4388f6da718b",
+          "id": "fe480768-3370-4b9f-a672-e3ce64550af6",
           "status": "OK",
           "code": 200,
           "header": [
@@ -771,11 +875,11 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 23 Dec 2026 05:28:26 GMT"
+              "value": "Wed, 23 Dec 2026 05:58:28 GMT"
             },
             {
               "key": "Etag",
-              "value": "W/\"8c-6zQ+pkJo/wj7FJVlnNLhIff7AVo\""
+              "value": "W/\"8c-ciu8bA5m1Lc/nqUFbCHMGJ3bLCo\""
             },
             {
               "key": "Server",
@@ -799,7 +903,7 @@
             },
             {
               "key": "X-Vercel-Id",
-              "value": "sin1::iad1::2zqnr-1798003703921-7e84e36265fe"
+              "value": "sin1::iad1::brqvd-1798005506314-d740475b5bfe"
             }
           ],
           "stream": {
@@ -933,25 +1037,25 @@
               48,
               53,
               58,
-              50,
+              53,
               56,
               58,
               50,
-              54,
+              56,
               46,
-              49,
               53,
               53,
+              57,
               90,
               34,
               125
             ]
           },
           "cookie": [],
-          "responseTime": 2861,
+          "responseTime": 2699,
           "responseSize": 140
         },
-        "id": "810cf2fc-c3ff-4327-b978-5f481d91deab",
+        "id": "fcba4693-d0d6-4610-98ff-f203fdc2aec6",
         "assertions": [
           {
             "assertion": "Status code is 200",
@@ -969,15 +1073,15 @@
       },
       {
         "cursor": {
-          "ref": "961030db-717b-4613-8015-f21b075860a8",
-          "length": 13,
+          "ref": "7c3e350a-a4b3-47c2-96ef-d637e5bb2050",
+          "length": 16,
           "cycles": 1,
           "position": 1,
           "iteration": 0,
-          "httpRequestId": "0c85a384-27ec-43da-87b0-613d466afd58"
+          "httpRequestId": "bd529401-2eef-477d-bef3-01e135cc93af"
         },
         "item": {
-          "id": "b44256bc-1bf0-4506-9e30-cf46b1cf3920",
+          "id": "a6566e6b-dfd9-4047-840e-3b1fe0e4526a",
           "name": "POST create task (valid) → 201",
           "request": {
             "url": {
@@ -1013,7 +1117,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "b5c5cb1d-ff73-4df5-90b1-50954138b0f3",
+                "id": "0a2328c1-c1bd-48c5-94f1-f1d64b99c320",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status code is 201\", () => pm.response.to.have.status(201));",
@@ -1022,7 +1126,7 @@
                   "pm.test(\"Returns the created task with an id\", () => { pm.expect(body.data.id).to.be.a(\"string\"); pm.expect(body.data.title).to.eql(\"Postman test: Web Tech lab report\"); });",
                   "pm.collectionVariables.set(\"taskId\", body.data.id);"
                 ],
-                "_lastExecutionId": "edf49e82-a911-4e51-a3bc-fe428893762f"
+                "_lastExecutionId": "728e329f-996d-4122-af68-7b54cde6b992"
               }
             }
           ]
@@ -1064,7 +1168,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "3a651996-a5a0-44bc-9fc1-72d91c1c8b2e",
+              "value": "2096f7a5-13dd-490d-abab-6bee6e132681",
               "system": true
             },
             {
@@ -1100,7 +1204,7 @@
           }
         },
         "response": {
-          "id": "eb4aa44d-6e7a-4557-bc05-85fcef1fad46",
+          "id": "7b7ce216-7c34-433c-9250-0584821657c8",
           "status": "Created",
           "code": 201,
           "header": [
@@ -1118,11 +1222,11 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 23 Dec 2026 05:28:27 GMT"
+              "value": "Wed, 23 Dec 2026 05:58:29 GMT"
             },
             {
               "key": "Etag",
-              "value": "W/\"134-SzEryz3tpWQNGN3sW6l7QiBubeQ\""
+              "value": "W/\"134-Qif4T1SUbDnpvIG6LWMCrIPnn8A\""
             },
             {
               "key": "Server",
@@ -1146,7 +1250,7 @@
             },
             {
               "key": "X-Vercel-Id",
-              "value": "sin1::iad1::wqkd2-1798003706438-96a7c2c06e58"
+              "value": "sin1::iad1::6f8c7-1798005508811-0125e93f4d77"
             }
           ],
           "stream": {
@@ -1205,26 +1309,26 @@
               34,
               58,
               34,
-              55,
-              120,
-              104,
-              54,
-              76,
-              106,
-              70,
-              68,
-              74,
-              118,
-              109,
-              87,
-              82,
-              112,
-              82,
-              77,
+              97,
+              52,
               121,
-              115,
+              68,
+              89,
+              55,
               119,
-              50,
+              84,
+              89,
+              57,
+              109,
+              122,
+              107,
+              104,
+              72,
+              84,
+              117,
+              75,
+              73,
+              76,
               34,
               44,
               34,
@@ -1408,15 +1512,15 @@
               48,
               53,
               58,
-              50,
+              53,
               56,
               58,
               50,
-              54,
+              57,
               46,
-              56,
-              51,
-              55,
+              50,
+              50,
+              54,
               90,
               34,
               44,
@@ -1447,15 +1551,15 @@
               48,
               53,
               58,
-              50,
+              53,
               56,
               58,
               50,
-              54,
+              57,
               46,
-              56,
-              51,
-              55,
+              50,
+              50,
+              54,
               90,
               34,
               125,
@@ -1463,10 +1567,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 1039,
+          "responseTime": 960,
           "responseSize": 308
         },
-        "id": "b44256bc-1bf0-4506-9e30-cf46b1cf3920",
+        "id": "a6566e6b-dfd9-4047-840e-3b1fe0e4526a",
         "assertions": [
           {
             "assertion": "Status code is 201",
@@ -1484,15 +1588,15 @@
       },
       {
         "cursor": {
-          "ref": "781c434d-3041-4554-a19c-2159bdb70562",
-          "length": 13,
+          "ref": "54bf6437-8817-4fbd-b73f-460d08dfdd31",
+          "length": 16,
           "cycles": 1,
           "position": 2,
           "iteration": 0,
-          "httpRequestId": "7a3d2f16-c326-4de9-b34b-32b21a6564f6"
+          "httpRequestId": "db0b5bee-3d1a-4279-9985-b2abe2a791ef"
         },
         "item": {
-          "id": "94add68f-f80e-434c-b3e8-bb1786153e86",
+          "id": "8ffdd8c5-d4e2-4f3c-9335-9fd24e23b233",
           "name": "POST create task (missing title) → 400",
           "request": {
             "url": {
@@ -1528,14 +1632,14 @@
             {
               "listen": "test",
               "script": {
-                "id": "abb730ec-9428-4fc3-a077-76253f7821f6",
+                "id": "b842d2ee-888a-49a7-b7f1-e60874541927",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status code is 400\", () => pm.response.to.have.status(400));",
                   "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
                   "pm.test(\"Explains the problem\", () => pm.expect(pm.response.json().message).to.eql(\"Title is required\"));"
                 ],
-                "_lastExecutionId": "36519489-d653-46ce-b79f-2461b79cc858"
+                "_lastExecutionId": "23340fbf-a92d-4150-990f-3132f8a1193a"
               }
             }
           ]
@@ -1577,7 +1681,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "b6fd4b11-9d56-4d2e-be40-9364358067fc",
+              "value": "f39ec71b-5f40-47c1-a0b7-59235e4f438a",
               "system": true
             },
             {
@@ -1613,7 +1717,7 @@
           }
         },
         "response": {
-          "id": "aa82a548-cd3e-4922-8cd7-9d0d2dafced2",
+          "id": "648dfcc9-b03f-4c5e-b7c2-2006fdb4c170",
           "status": "Bad Request",
           "code": 400,
           "header": [
@@ -1631,7 +1735,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 23 Dec 2026 05:28:27 GMT"
+              "value": "Wed, 23 Dec 2026 05:58:30 GMT"
             },
             {
               "key": "Etag",
@@ -1659,7 +1763,7 @@
             },
             {
               "key": "X-Vercel-Id",
-              "value": "sin1::iad1::zvlcp-1798003707484-e0d24156d549"
+              "value": "sin1::iad1::zdqhc-1798005509807-55bd73313fef"
             }
           ],
           "stream": {
@@ -1738,10 +1842,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 697,
+          "responseTime": 608,
           "responseSize": 70
         },
-        "id": "94add68f-f80e-434c-b3e8-bb1786153e86",
+        "id": "8ffdd8c5-d4e2-4f3c-9335-9fd24e23b233",
         "assertions": [
           {
             "assertion": "Status code is 400",
@@ -1759,15 +1863,15 @@
       },
       {
         "cursor": {
-          "ref": "7e734f14-407d-415f-8b4f-80ba7da4cff0",
-          "length": 13,
+          "ref": "4668b917-4952-498d-99a3-122cc212c728",
+          "length": 16,
           "cycles": 1,
           "position": 3,
           "iteration": 0,
-          "httpRequestId": "16cd2079-9b74-4ac0-a275-fe86654f00ab"
+          "httpRequestId": "c46fd44c-e45e-4391-9a56-8a1d54419028"
         },
         "item": {
-          "id": "606cb3b2-fb3c-4c9a-b6a3-9c3c9e0c0420",
+          "id": "b7d01f7e-0de7-4ccb-8d2f-7eba65f70456",
           "name": "POST create task (invalid priority & date) → 400",
           "request": {
             "url": {
@@ -1803,14 +1907,14 @@
             {
               "listen": "test",
               "script": {
-                "id": "e5bf0f50-aa1a-4129-99c5-43196a912234",
+                "id": "1fac6705-b7d1-484d-aed9-731afff2ff64",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status code is 400\", () => pm.response.to.have.status(400));",
                   "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
                   "pm.test(\"Lists field errors\", () => { const e = pm.response.json().errors; pm.expect(e).to.have.property(\"priority\"); pm.expect(e).to.have.property(\"dueDate\"); });"
                 ],
-                "_lastExecutionId": "a6815534-bcbd-47e6-84b4-7224a82ea0d5"
+                "_lastExecutionId": "bf6522a3-0842-48a5-94f7-5dae8b64f12a"
               }
             }
           ]
@@ -1852,7 +1956,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "d5cebecc-06cb-41a3-bafa-1c3d7b49064f",
+              "value": "043723ea-cdfb-42c1-9923-4174a584f5f7",
               "system": true
             },
             {
@@ -1888,7 +1992,7 @@
           }
         },
         "response": {
-          "id": "1bf82b19-72ff-4851-bde7-c782f1ecbd84",
+          "id": "4467126d-79f5-4d65-9510-efc798c18c04",
           "status": "Bad Request",
           "code": 400,
           "header": [
@@ -1906,7 +2010,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 23 Dec 2026 05:28:28 GMT"
+              "value": "Wed, 23 Dec 2026 05:58:30 GMT"
             },
             {
               "key": "Etag",
@@ -1934,7 +2038,7 @@
             },
             {
               "key": "X-Vercel-Id",
-              "value": "sin1::iad1::5hmsp-1798003708216-33129999c6c4"
+              "value": "sin1::iad1::zdqhc-1798005510426-c75f60097999"
             }
           ],
           "stream": {
@@ -2129,10 +2233,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 380,
+          "responseTime": 331,
           "responseSize": 186
         },
-        "id": "606cb3b2-fb3c-4c9a-b6a3-9c3c9e0c0420",
+        "id": "b7d01f7e-0de7-4ccb-8d2f-7eba65f70456",
         "assertions": [
           {
             "assertion": "Status code is 400",
@@ -2150,15 +2254,15 @@
       },
       {
         "cursor": {
-          "ref": "c0c80810-e98c-4370-8781-ba1d7740a8ff",
-          "length": 13,
+          "ref": "0197fc1b-6719-43ff-bb29-18d3ccfb5809",
+          "length": 16,
           "cycles": 1,
           "position": 4,
           "iteration": 0,
-          "httpRequestId": "e5957144-a8c7-47e3-ae4c-750a91763aed"
+          "httpRequestId": "c457ce8b-e5a2-4436-8f96-7e7849f2e638"
         },
         "item": {
-          "id": "8c2b74e5-e837-4b6b-9c30-4e177eca5c30",
+          "id": "473c9b04-a08c-4531-a140-3c09103593c8",
           "name": "GET all tasks → 200",
           "request": {
             "url": {
@@ -2179,14 +2283,14 @@
             {
               "listen": "test",
               "script": {
-                "id": "a1503444-5754-40ee-ae19-e35e56e442b6",
+                "id": "c06a3702-a212-4120-9687-6b9abc182907",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
                   "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
                   "pm.test(\"Contains the created task\", () => pm.expect(pm.response.json().data.map(t => t.id)).to.include(pm.collectionVariables.get(\"taskId\")));"
                 ],
-                "_lastExecutionId": "092c1310-4c18-4480-abe0-a3d9e0c0dd71"
+                "_lastExecutionId": "a18ffeb2-bfda-478c-abe4-a04865a278cd"
               }
             }
           ]
@@ -2224,7 +2328,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "01c553f9-25f5-437b-87a7-5b72de8f64de",
+              "value": "0e128bbf-37b2-4af9-8994-b119ccb01c97",
               "system": true
             },
             {
@@ -2246,7 +2350,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "ef85f399-736e-4bed-acfe-4177d693c104",
+          "id": "5bced52d-c4f5-46c6-9f15-89070db021d3",
           "status": "OK",
           "code": 200,
           "header": [
@@ -2268,11 +2372,11 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 23 Dec 2026 05:28:29 GMT"
+              "value": "Wed, 23 Dec 2026 05:58:31 GMT"
             },
             {
               "key": "Etag",
-              "value": "W/\"7e6-TzXCVHVpB+2Cz4AiZO5B4GoDmdY\""
+              "value": "W/\"7e6-K8cT+ZHVC/RlYOpgiS1iBO14Nug\""
             },
             {
               "key": "Server",
@@ -2296,7 +2400,7 @@
             },
             {
               "key": "X-Vercel-Id",
-              "value": "sin1::iad1::gh742-1798003708613-395bb65ade60"
+              "value": "sin1::iad1::zhwzn-1798005510780-4e5f471db42d"
             },
             {
               "key": "Transfer-Encoding",
@@ -2332,26 +2436,26 @@
               34,
               58,
               34,
-              55,
-              120,
-              104,
-              54,
-              76,
-              106,
-              70,
-              68,
-              74,
-              118,
-              109,
-              87,
-              82,
-              112,
-              82,
-              77,
+              97,
+              52,
               121,
-              115,
+              68,
+              89,
+              55,
               119,
-              50,
+              84,
+              89,
+              57,
+              109,
+              122,
+              107,
+              104,
+              72,
+              84,
+              117,
+              75,
+              73,
+              76,
               34,
               44,
               34,
@@ -2535,15 +2639,15 @@
               48,
               53,
               58,
-              50,
+              53,
               56,
               58,
               50,
-              54,
+              57,
               46,
-              56,
-              51,
-              55,
+              50,
+              50,
+              54,
               90,
               34,
               44,
@@ -2574,15 +2678,15 @@
               48,
               53,
               58,
-              50,
+              53,
               56,
               58,
               50,
-              54,
+              57,
               46,
-              56,
-              51,
-              55,
+              50,
+              50,
+              54,
               90,
               34,
               125,
@@ -4331,10 +4435,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 959,
+          "responseTime": 918,
           "responseSize": 2022
         },
-        "id": "8c2b74e5-e837-4b6b-9c30-4e177eca5c30",
+        "id": "473c9b04-a08c-4531-a140-3c09103593c8",
         "assertions": [
           {
             "assertion": "Status code is 200",
@@ -4352,22 +4456,21 @@
       },
       {
         "cursor": {
-          "ref": "b8998a01-32a2-47a0-a379-a44316b29a08",
-          "length": 13,
+          "ref": "9c2080fd-9477-4ad4-8da0-f12d11a44c97",
+          "length": 16,
           "cycles": 1,
           "position": 5,
           "iteration": 0,
-          "httpRequestId": "87b5193e-3d9c-4501-9c2f-919864679fc0"
+          "httpRequestId": "71782b8c-a2ac-4eb5-9736-bff776b2e8e0"
         },
         "item": {
-          "id": "f8318332-90cc-4c3e-8c43-d7457e0f5d81",
-          "name": "GET task by id → 200",
+          "id": "e643a824-ad90-47b1-aa11-6a183af5d388",
+          "name": "GET tasks filtered by status, priority and search → 200",
           "request": {
             "url": {
               "path": [
                 "api",
-                "tasks",
-                "{{taskId}}"
+                "tasks?status=Pending&priority=High&search=Postman"
               ],
               "host": [
                 "{{baseUrl}}"
@@ -4382,14 +4485,15 @@
             {
               "listen": "test",
               "script": {
-                "id": "a284472b-59cd-434c-87cf-4743d89189ed",
+                "id": "6b4cae4a-16df-4c1c-8e43-b0ca5757fd0b",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
                   "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
-                  "pm.test(\"Returns the requested task\", () => pm.expect(pm.response.json().data.id).to.eql(pm.collectionVariables.get(\"taskId\")));"
+                  "pm.test(\"Every result matches the filters\", () => pm.response.json().data.forEach(t => { pm.expect(t.status).to.eql(\"Pending\"); pm.expect(t.priority).to.eql(\"High\"); }));",
+                  "pm.test(\"Contains the created task\", () => pm.expect(pm.response.json().data.map(t => t.id)).to.include(pm.collectionVariables.get(\"taskId\")));"
                 ],
-                "_lastExecutionId": "a5b9cf6f-4a16-4c1e-8739-01d6f4d4970a"
+                "_lastExecutionId": "bea897d7-ec49-41bc-90dd-5dacf464f5c9"
               }
             }
           ]
@@ -4399,15 +4503,27 @@
             "protocol": "https",
             "path": [
               "api",
-              "tasks",
-              "7xh6LjFDJvmWRpRMysw2"
+              "tasks"
             ],
             "host": [
               "032-muhammad-hamza-api",
               "vercel",
               "app"
             ],
-            "query": [],
+            "query": [
+              {
+                "key": "status",
+                "value": "Pending"
+              },
+              {
+                "key": "priority",
+                "value": "High"
+              },
+              {
+                "key": "search",
+                "value": "Postman"
+              }
+            ],
             "variable": []
           },
           "header": [
@@ -4428,7 +4544,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "b253d0f2-e5f8-45cf-9720-f356679bb7d8",
+              "value": "1eba72b8-927a-4e95-8f80-cf34eec253cf",
               "system": true
             },
             {
@@ -4450,7 +4566,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "99de949c-5d55-45ab-bba3-d0a623da3385",
+          "id": "b8fc913b-9f4f-494b-96f1-a3d82dfd83ac",
           "status": "OK",
           "code": 200,
           "header": [
@@ -4464,7 +4580,7 @@
             },
             {
               "key": "Content-Length",
-              "value": "270"
+              "value": "282"
             },
             {
               "key": "Content-Type",
@@ -4472,11 +4588,11 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 23 Dec 2026 05:28:30 GMT"
+              "value": "Wed, 23 Dec 2026 05:58:32 GMT"
             },
             {
               "key": "Etag",
-              "value": "W/\"10e-1tOn4Wgi+Vu5rFmNiedbHkJvSC4\""
+              "value": "W/\"11a-GUypIV+jiVdUQ7TwFHhzrPDYguQ\""
             },
             {
               "key": "Server",
@@ -4500,7 +4616,7 @@
             },
             {
               "key": "X-Vercel-Id",
-              "value": "sin1::iad1::d9z6t-1798003709633-03e735c40aec"
+              "value": "sin1::iad1::8kvxd-1798005511723-f2a249168e71"
             }
           ],
           "stream": {
@@ -4508,12 +4624,23 @@
             "data": [
               123,
               34,
+              99,
+              111,
+              117,
+              110,
+              116,
+              34,
+              58,
+              49,
+              44,
+              34,
               100,
               97,
               116,
               97,
               34,
               58,
+              91,
               123,
               34,
               105,
@@ -4521,26 +4648,26 @@
               34,
               58,
               34,
-              55,
-              120,
-              104,
-              54,
-              76,
-              106,
-              70,
-              68,
-              74,
-              118,
-              109,
-              87,
-              82,
-              112,
-              82,
-              77,
+              97,
+              52,
               121,
-              115,
+              68,
+              89,
+              55,
               119,
-              50,
+              84,
+              89,
+              57,
+              109,
+              122,
+              107,
+              104,
+              72,
+              84,
+              117,
+              75,
+              73,
+              76,
               34,
               44,
               34,
@@ -4724,15 +4851,15 @@
               48,
               53,
               58,
-              50,
+              53,
               56,
               58,
               50,
-              54,
+              57,
               46,
-              56,
-              51,
-              55,
+              50,
+              50,
+              54,
               90,
               34,
               44,
@@ -4763,15 +4890,1086 @@
               48,
               53,
               58,
-              50,
+              53,
               56,
               58,
               50,
-              54,
+              57,
               46,
-              56,
-              51,
+              50,
+              50,
+              54,
+              90,
+              34,
+              125,
+              93,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 697,
+          "responseSize": 282
+        },
+        "id": "e643a824-ad90-47b1-aa11-6a183af5d388",
+        "assertions": [
+          {
+            "assertion": "Status code is 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Response is JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "Every result matches the filters",
+            "skipped": false
+          },
+          {
+            "assertion": "Contains the created task",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "9dfcc928-fb45-42a6-81f3-c5f4d948fb51",
+          "length": 16,
+          "cycles": 1,
+          "position": 6,
+          "iteration": 0,
+          "httpRequestId": "324fdd3c-ee4b-4629-ab27-d931f078c25e"
+        },
+        "item": {
+          "id": "23768c09-ef8a-4805-8ba8-096d9f40c323",
+          "name": "GET tasks with invalid filter → 400",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "tasks?status=Started"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "c1801047-86d6-44db-8703-96194b4e34c6",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Explains the filter problem\", () => pm.expect(pm.response.json().message).to.include(\"status filter\"));"
+                ],
+                "_lastExecutionId": "61ec792a-906f-4a6d-96e9-8d910947bf30"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "https",
+            "path": [
+              "api",
+              "tasks"
+            ],
+            "host": [
+              "032-muhammad-hamza-api",
+              "vercel",
+              "app"
+            ],
+            "query": [
+              {
+                "key": "status",
+                "value": "Started"
+              }
+            ],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "bcda0a37-5b4f-4d00-8403-4750e63adc22",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "032-muhammad-hamza-api.vercel.app",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "c78fb623-162e-4cf3-968e-92470057b1e6",
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Age",
+              "value": "0"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=0, must-revalidate"
+            },
+            {
+              "key": "Content-Length",
+              "value": "123"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 05:58:32 GMT"
+            },
+            {
+              "key": "Etag",
+              "value": "W/\"7b-Y8ka6CbUJLY0VI9SzjVGwNJ3P6g\""
+            },
+            {
+              "key": "Server",
+              "value": "Vercel"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=63072000; includeSubDomains; preload"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "X-Vercel-Cache",
+              "value": "MISS"
+            },
+            {
+              "key": "X-Vercel-Id",
+              "value": "sin1::iad1::brqvd-1798005512446-d61c9f596eda"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              32,
+              102,
+              105,
+              108,
+              116,
+              101,
+              114,
+              32,
+              109,
+              117,
+              115,
+              116,
+              32,
+              98,
+              101,
+              32,
+              111,
+              110,
+              101,
+              32,
+              111,
+              102,
+              58,
+              32,
+              80,
+              101,
+              110,
+              100,
+              105,
+              110,
+              103,
+              44,
+              32,
+              68,
+              111,
+              110,
+              101,
+              34,
+              44,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              115,
+              34,
+              58,
+              123,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              32,
+              102,
+              105,
+              108,
+              116,
+              101,
+              114,
+              32,
+              109,
+              117,
+              115,
+              116,
+              32,
+              98,
+              101,
+              32,
+              111,
+              110,
+              101,
+              32,
+              111,
+              102,
+              58,
+              32,
+              80,
+              101,
+              110,
+              100,
+              105,
+              110,
+              103,
+              44,
+              32,
+              68,
+              111,
+              110,
+              101,
+              34,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 326,
+          "responseSize": 123
+        },
+        "id": "23768c09-ef8a-4805-8ba8-096d9f40c323",
+        "assertions": [
+          {
+            "assertion": "Status code is 400",
+            "skipped": false
+          },
+          {
+            "assertion": "Response is JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "Explains the filter problem",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "5831899b-ba74-4a8c-a2c2-54ffd1bdf665",
+          "length": 16,
+          "cycles": 1,
+          "position": 7,
+          "iteration": 0,
+          "httpRequestId": "8c06ef45-4c08-497a-a4f7-65c88dabe74f"
+        },
+        "item": {
+          "id": "218d8812-7882-4a78-b62e-e8d35b762da7",
+          "name": "GET task statistics → 200",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "tasks",
+                "stats"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "2699128f-e926-472e-95f4-8c821ad87828",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Has counts\", () => { const d = pm.response.json().data; pm.expect(d.total).to.eql(d.pending + d.done); pm.expect(d).to.have.property(\"completionRate\"); });"
+                ],
+                "_lastExecutionId": "417da71b-760e-4657-96c7-d0d488549877"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "https",
+            "path": [
+              "api",
+              "tasks",
+              "stats"
+            ],
+            "host": [
+              "032-muhammad-hamza-api",
+              "vercel",
+              "app"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "95a337e3-1ff6-4477-8d0b-958670e37794",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "032-muhammad-hamza-api.vercel.app",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "34d02532-6cc6-421e-85af-5e39c7fc4765",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Age",
+              "value": "0"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=0, must-revalidate"
+            },
+            {
+              "key": "Content-Length",
+              "value": "136"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 05:58:33 GMT"
+            },
+            {
+              "key": "Etag",
+              "value": "W/\"88-9XYwmfPWq3VfdbA2E/OXUvzHpqk\""
+            },
+            {
+              "key": "Server",
+              "value": "Vercel"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=63072000; includeSubDomains; preload"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "X-Vercel-Cache",
+              "value": "MISS"
+            },
+            {
+              "key": "X-Vercel-Id",
+              "value": "sin1::iad1::l4sl5-1798005512788-e1e834fc9473"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              100,
+              97,
+              116,
+              97,
+              34,
+              58,
+              123,
+              34,
+              116,
+              111,
+              116,
+              97,
+              108,
+              34,
+              58,
               55,
+              44,
+              34,
+              112,
+              101,
+              110,
+              100,
+              105,
+              110,
+              103,
+              34,
+              58,
+              53,
+              44,
+              34,
+              100,
+              111,
+              110,
+              101,
+              34,
+              58,
+              50,
+              44,
+              34,
+              111,
+              118,
+              101,
+              114,
+              100,
+              117,
+              101,
+              34,
+              58,
+              48,
+              44,
+              34,
+              100,
+              117,
+              101,
+              84,
+              111,
+              100,
+              97,
+              121,
+              34,
+              58,
+              48,
+              44,
+              34,
+              112,
+              101,
+              110,
+              100,
+              105,
+              110,
+              103,
+              66,
+              121,
+              80,
+              114,
+              105,
+              111,
+              114,
+              105,
+              116,
+              121,
+              34,
+              58,
+              123,
+              34,
+              72,
+              105,
+              103,
+              104,
+              34,
+              58,
+              50,
+              44,
+              34,
+              77,
+              101,
+              100,
+              105,
+              117,
+              109,
+              34,
+              58,
+              50,
+              44,
+              34,
+              76,
+              111,
+              119,
+              34,
+              58,
+              49,
+              125,
+              44,
+              34,
+              99,
+              111,
+              109,
+              112,
+              108,
+              101,
+              116,
+              105,
+              111,
+              110,
+              82,
+              97,
+              116,
+              101,
+              34,
+              58,
+              50,
+              57,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 678,
+          "responseSize": 136
+        },
+        "id": "218d8812-7882-4a78-b62e-e8d35b762da7",
+        "assertions": [
+          {
+            "assertion": "Status code is 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Response is JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "Has counts",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "9d970f79-0345-43c2-9706-ebaa81da4f6a",
+          "length": 16,
+          "cycles": 1,
+          "position": 8,
+          "iteration": 0,
+          "httpRequestId": "e207c8f2-a83f-453b-9fd7-cee8dd68a6e6"
+        },
+        "item": {
+          "id": "e5bcb384-87a3-4c19-9377-4be74cc6da4a",
+          "name": "GET task by id → 200",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "tasks",
+                "{{taskId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "9cecfa9a-dfd3-421c-b246-684ac720a931",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Returns the requested task\", () => pm.expect(pm.response.json().data.id).to.eql(pm.collectionVariables.get(\"taskId\")));"
+                ],
+                "_lastExecutionId": "49ede6b2-6453-4b52-bfe6-6f289887f50e"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "https",
+            "path": [
+              "api",
+              "tasks",
+              "a4yDY7wTY9mzkhHTuKIL"
+            ],
+            "host": [
+              "032-muhammad-hamza-api",
+              "vercel",
+              "app"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "96aeebf4-d0c4-4b4b-bc66-9d338836cb85",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "032-muhammad-hamza-api.vercel.app",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "291769da-80a1-4278-999c-cf29d2ef8704",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Age",
+              "value": "0"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=0, must-revalidate"
+            },
+            {
+              "key": "Content-Length",
+              "value": "270"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 05:58:33 GMT"
+            },
+            {
+              "key": "Etag",
+              "value": "W/\"10e-G4KpzKEfsSoXlaV6UI/RBekvkZI\""
+            },
+            {
+              "key": "Server",
+              "value": "Vercel"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=63072000; includeSubDomains; preload"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "X-Vercel-Cache",
+              "value": "MISS"
+            },
+            {
+              "key": "X-Vercel-Id",
+              "value": "sin1::iad1::zl7fs-1798005513483-ec52bdc4ad46"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              100,
+              97,
+              116,
+              97,
+              34,
+              58,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              34,
+              97,
+              52,
+              121,
+              68,
+              89,
+              55,
+              119,
+              84,
+              89,
+              57,
+              109,
+              122,
+              107,
+              104,
+              72,
+              84,
+              117,
+              75,
+              73,
+              76,
+              34,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              80,
+              111,
+              115,
+              116,
+              109,
+              97,
+              110,
+              32,
+              116,
+              101,
+              115,
+              116,
+              58,
+              32,
+              87,
+              101,
+              98,
+              32,
+              84,
+              101,
+              99,
+              104,
+              32,
+              108,
+              97,
+              98,
+              32,
+              114,
+              101,
+              112,
+              111,
+              114,
+              116,
+              34,
+              44,
+              34,
+              100,
+              101,
+              115,
+              99,
+              114,
+              105,
+              112,
+              116,
+              105,
+              111,
+              110,
+              34,
+              58,
+              34,
+              67,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              32,
+              98,
+              121,
+              32,
+              116,
+              104,
+              101,
+              32,
+              80,
+              111,
+              115,
+              116,
+              109,
+              97,
+              110,
+              32,
+              99,
+              111,
+              108,
+              108,
+              101,
+              99,
+              116,
+              105,
+              111,
+              110,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              111,
+              114,
+              105,
+              116,
+              121,
+              34,
+              58,
+              34,
+              72,
+              105,
+              103,
+              104,
+              34,
+              44,
+              34,
+              100,
+              117,
+              101,
+              68,
+              97,
+              116,
+              101,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              51,
+              49,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              80,
+              101,
+              110,
+              100,
+              105,
+              110,
+              103,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              65,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              50,
+              51,
+              84,
+              48,
+              53,
+              58,
+              53,
+              56,
+              58,
+              50,
+              57,
+              46,
+              50,
+              50,
+              54,
+              90,
+              34,
+              44,
+              34,
+              117,
+              112,
+              100,
+              97,
+              116,
+              101,
+              100,
+              65,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              50,
+              51,
+              84,
+              48,
+              53,
+              58,
+              53,
+              56,
+              58,
+              50,
+              57,
+              46,
+              50,
+              50,
+              54,
               90,
               34,
               125,
@@ -4779,10 +5977,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 709,
+          "responseTime": 630,
           "responseSize": 270
         },
-        "id": "f8318332-90cc-4c3e-8c43-d7457e0f5d81",
+        "id": "e5bcb384-87a3-4c19-9377-4be74cc6da4a",
         "assertions": [
           {
             "assertion": "Status code is 200",
@@ -4800,15 +5998,15 @@
       },
       {
         "cursor": {
-          "ref": "4bd062e5-2439-4532-9321-9df5452a200f",
-          "length": 13,
+          "ref": "318982dc-1a32-4f14-87ec-1d408b1f4560",
+          "length": 16,
           "cycles": 1,
-          "position": 6,
+          "position": 9,
           "iteration": 0,
-          "httpRequestId": "46950e81-1d28-4306-9389-1402bdb42b9b"
+          "httpRequestId": "8ca6473a-baf4-4b76-a3ca-8993ee8bbf13"
         },
         "item": {
-          "id": "4696d4c3-94bb-424b-b68a-bd019acca8a3",
+          "id": "37f1268a-5def-4d36-a1ab-890a54fd44ba",
           "name": "GET task by id (not found) → 404",
           "request": {
             "url": {
@@ -4830,14 +6028,14 @@
             {
               "listen": "test",
               "script": {
-                "id": "f50476cd-1169-42ee-bacc-8ea37b38f715",
+                "id": "8a5d5153-09af-4377-a092-700169b206fd",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status code is 404\", () => pm.response.to.have.status(404));",
                   "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
                   "pm.test(\"Message is 'Task not found'\", () => pm.expect(pm.response.json().message).to.eql(\"Task not found\"));"
                 ],
-                "_lastExecutionId": "55e062c5-3ab5-4c84-99fb-5135d21eb2f7"
+                "_lastExecutionId": "0313e987-5c72-4d67-bc56-dd66efbec551"
               }
             }
           ]
@@ -4876,7 +6074,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "4a421eb6-302f-4139-9db6-2c1ee430b4b8",
+              "value": "55109f20-1ac9-4a97-ba79-acbd99e86835",
               "system": true
             },
             {
@@ -4898,7 +6096,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "83ab07ec-031f-42d5-a761-14034122bfeb",
+          "id": "c3c00800-5550-4110-b682-1ed339c7eda3",
           "status": "Not Found",
           "code": 404,
           "header": [
@@ -4920,7 +6118,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 23 Dec 2026 05:28:30 GMT"
+              "value": "Wed, 23 Dec 2026 05:58:34 GMT"
             },
             {
               "key": "Etag",
@@ -4948,7 +6146,7 @@
             },
             {
               "key": "X-Vercel-Id",
-              "value": "sin1::iad1::vplg8-1798003710320-71147447e455"
+              "value": "sin1::iad1::zl7fs-1798005514129-6345aa89ec98"
             }
           ],
           "stream": {
@@ -4985,10 +6183,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 660,
+          "responseTime": 651,
           "responseSize": 28
         },
-        "id": "4696d4c3-94bb-424b-b68a-bd019acca8a3",
+        "id": "37f1268a-5def-4d36-a1ab-890a54fd44ba",
         "assertions": [
           {
             "assertion": "Status code is 404",
@@ -5006,15 +6204,15 @@
       },
       {
         "cursor": {
-          "ref": "b190d151-7f89-4c21-ae96-d2fd9ef2c1af",
-          "length": 13,
+          "ref": "28c6b5ab-d769-425a-b1c5-c551c9caff19",
+          "length": 16,
           "cycles": 1,
-          "position": 7,
+          "position": 10,
           "iteration": 0,
-          "httpRequestId": "2f0bb718-05b5-4f8b-af33-686f04b64428"
+          "httpRequestId": "d3715377-52cd-449f-add9-560ac0ff594b"
         },
         "item": {
-          "id": "e5fc7de2-5ad3-46ce-8e26-a27ae173aa63",
+          "id": "81691fee-1257-4fcf-b682-81e65388e314",
           "name": "PUT update task → 200",
           "request": {
             "url": {
@@ -5051,14 +6249,14 @@
             {
               "listen": "test",
               "script": {
-                "id": "9ea6af63-8243-4db9-843c-83ff625f3ae0",
+                "id": "aad459be-3be5-4ab6-9126-c9eacc2c275f",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
                   "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
                   "pm.test(\"Fields were updated\", () => { const t = pm.response.json().data; pm.expect(t.status).to.eql(\"Done\"); pm.expect(t.priority).to.eql(\"Medium\"); });"
                 ],
-                "_lastExecutionId": "c452154a-1b43-4eec-896b-0ab898deb29e"
+                "_lastExecutionId": "73c06602-5b56-47ce-93dc-51aecbcce7c3"
               }
             }
           ]
@@ -5069,7 +6267,7 @@
             "path": [
               "api",
               "tasks",
-              "7xh6LjFDJvmWRpRMysw2"
+              "a4yDY7wTY9mzkhHTuKIL"
             ],
             "host": [
               "032-muhammad-hamza-api",
@@ -5101,7 +6299,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "8f88ac5f-0622-466a-9108-1473edd33f43",
+              "value": "60840378-d8b8-4ebe-bdc8-c55d0809a658",
               "system": true
             },
             {
@@ -5137,7 +6335,7 @@
           }
         },
         "response": {
-          "id": "d20802aa-8355-4e9a-bc56-8b4df3528f8b",
+          "id": "140d0cd5-4125-46e0-9373-fc772f286179",
           "status": "OK",
           "code": 200,
           "header": [
@@ -5155,11 +6353,11 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 23 Dec 2026 05:28:32 GMT"
+              "value": "Wed, 23 Dec 2026 05:58:35 GMT"
             },
             {
               "key": "Etag",
-              "value": "W/\"13d-/asRg2uM+U2DtD9jMbNHTRVKIQw\""
+              "value": "W/\"13d-psrDV1JxtPVYC94NBYi6GVSgmB8\""
             },
             {
               "key": "Server",
@@ -5183,7 +6381,7 @@
             },
             {
               "key": "X-Vercel-Id",
-              "value": "sin1::iad1::4s2nr-1798003711089-4c8ea829f062"
+              "value": "sin1::iad1::zdqhc-1798005514800-dbf287ac71a3"
             }
           ],
           "stream": {
@@ -5242,26 +6440,26 @@
               34,
               58,
               34,
-              55,
-              120,
-              104,
-              54,
-              76,
-              106,
-              70,
-              68,
-              74,
-              118,
-              109,
-              87,
-              82,
-              112,
-              82,
-              77,
+              97,
+              52,
               121,
-              115,
+              68,
+              89,
+              55,
               119,
-              50,
+              84,
+              89,
+              57,
+              109,
+              122,
+              107,
+              104,
+              72,
+              84,
+              117,
+              75,
+              73,
+              76,
               34,
               44,
               34,
@@ -5364,15 +6562,15 @@
               48,
               53,
               58,
-              50,
+              53,
               56,
               58,
               50,
-              54,
+              57,
               46,
-              56,
-              51,
-              55,
+              50,
+              50,
+              54,
               90,
               34,
               44,
@@ -5493,15 +6691,15 @@
               48,
               53,
               58,
-              50,
+              53,
               56,
               58,
               51,
-              49,
+              52,
               46,
+              57,
+              57,
               50,
-              50,
-              49,
               90,
               34,
               125,
@@ -5509,10 +6707,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 1433,
+          "responseTime": 1292,
           "responseSize": 317
         },
-        "id": "e5fc7de2-5ad3-46ce-8e26-a27ae173aa63",
+        "id": "81691fee-1257-4fcf-b682-81e65388e314",
         "assertions": [
           {
             "assertion": "Status code is 200",
@@ -5530,15 +6728,15 @@
       },
       {
         "cursor": {
-          "ref": "e277f738-72de-4a9f-a866-6f3a55c29609",
-          "length": 13,
+          "ref": "c3dc136d-8f92-47e4-9ba2-60737c87a335",
+          "length": 16,
           "cycles": 1,
-          "position": 8,
+          "position": 11,
           "iteration": 0,
-          "httpRequestId": "7f47217b-d504-40dc-a471-9e552245b55f"
+          "httpRequestId": "3fde4b8d-8c1b-4fae-b99a-0206b134576f"
         },
         "item": {
-          "id": "02acc7be-6028-4efc-92e2-30bc450ed158",
+          "id": "8ad1bad8-5668-4e5c-ad3f-72250f7e9296",
           "name": "PUT update task (invalid status) → 400",
           "request": {
             "url": {
@@ -5575,13 +6773,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "3b1c2b62-8bdd-4880-95db-eacb90dfffc0",
+                "id": "65c43c62-be4f-461d-9681-84036218a757",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status code is 400\", () => pm.response.to.have.status(400));",
                   "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
                 ],
-                "_lastExecutionId": "e2ee2955-bb5e-414f-b23b-05fee7ad69e9"
+                "_lastExecutionId": "c208ae46-a608-4a87-9148-6b71c6947682"
               }
             }
           ]
@@ -5592,7 +6790,7 @@
             "path": [
               "api",
               "tasks",
-              "7xh6LjFDJvmWRpRMysw2"
+              "a4yDY7wTY9mzkhHTuKIL"
             ],
             "host": [
               "032-muhammad-hamza-api",
@@ -5624,7 +6822,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "c2372f4c-79ca-4d97-9260-449a5e095b48",
+              "value": "ce85d0b1-d002-46ad-8b51-9847d1aad8f1",
               "system": true
             },
             {
@@ -5660,7 +6858,7 @@
           }
         },
         "response": {
-          "id": "d5c67f70-d30d-4499-a099-44a5f73cd901",
+          "id": "5f7429f2-df37-406e-a043-e71db31ba19d",
           "status": "Bad Request",
           "code": 400,
           "header": [
@@ -5678,7 +6876,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 23 Dec 2026 05:28:32 GMT"
+              "value": "Wed, 23 Dec 2026 05:58:36 GMT"
             },
             {
               "key": "Etag",
@@ -5706,7 +6904,7 @@
             },
             {
               "key": "X-Vercel-Id",
-              "value": "sin1::iad1::ztmk6-1798003712540-ed9d3db317b4"
+              "value": "sin1::iad1::27lg5-1798005516112-8b841c1d1eec"
             }
           ],
           "stream": {
@@ -5824,10 +7022,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 359,
+          "responseTime": 598,
           "responseSize": 109
         },
-        "id": "02acc7be-6028-4efc-92e2-30bc450ed158",
+        "id": "8ad1bad8-5668-4e5c-ad3f-72250f7e9296",
         "assertions": [
           {
             "assertion": "Status code is 400",
@@ -5841,15 +7039,15 @@
       },
       {
         "cursor": {
-          "ref": "37d164c5-7418-4174-80db-a7b25a5753f9",
-          "length": 13,
+          "ref": "8c66d911-e245-457a-808f-04749b4e8d5e",
+          "length": 16,
           "cycles": 1,
-          "position": 9,
+          "position": 12,
           "iteration": 0,
-          "httpRequestId": "52b29b93-db82-4200-933c-e63a1ed18305"
+          "httpRequestId": "9937bbbb-32d2-45da-b8cd-bae8006c3baf"
         },
         "item": {
-          "id": "39093f3e-8556-4071-b7b6-b4029f60fb63",
+          "id": "f554bce0-542b-4bb3-8abb-88d01f798bbb",
           "name": "PUT update task (not found) → 404",
           "request": {
             "url": {
@@ -5886,13 +7084,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "7f1bb0f2-694a-4974-9c2c-27bad17726d3",
+                "id": "a78af50b-b59a-4480-a9ba-6981b5d920b0",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status code is 404\", () => pm.response.to.have.status(404));",
                   "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
                 ],
-                "_lastExecutionId": "508c7286-8f8f-4a75-8d9f-a8693baeeccc"
+                "_lastExecutionId": "c68362cc-4355-4709-928d-cf327a5c671e"
               }
             }
           ]
@@ -5935,7 +7133,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "0ad95fcf-9017-4cc2-a9ad-75d0e08858fc",
+              "value": "98719f29-5bdd-430d-90a8-efccb77d5bb2",
               "system": true
             },
             {
@@ -5971,7 +7169,7 @@
           }
         },
         "response": {
-          "id": "d0bacddf-0b7d-4328-b126-c1509ddb183c",
+          "id": "1309b08b-7e03-4afa-bc5f-16b759ddfed0",
           "status": "Not Found",
           "code": 404,
           "header": [
@@ -5989,7 +7187,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 23 Dec 2026 05:28:33 GMT"
+              "value": "Wed, 23 Dec 2026 05:58:37 GMT"
             },
             {
               "key": "Etag",
@@ -6017,7 +7215,7 @@
             },
             {
               "key": "X-Vercel-Id",
-              "value": "sin1::iad1::5hmsp-1798003712934-d8b1a9d9a075"
+              "value": "sin1::iad1::8gzpp-1798005516728-586ce829318a"
             }
           ],
           "stream": {
@@ -6054,10 +7252,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 1085,
+          "responseTime": 618,
           "responseSize": 28
         },
-        "id": "39093f3e-8556-4071-b7b6-b4029f60fb63",
+        "id": "f554bce0-542b-4bb3-8abb-88d01f798bbb",
         "assertions": [
           {
             "assertion": "Status code is 404",
@@ -6071,15 +7269,15 @@
       },
       {
         "cursor": {
-          "ref": "baa13712-30f4-4bdd-9f25-7c521711133d",
-          "length": 13,
+          "ref": "d0f6f088-f152-4908-9f34-adc02dc6ba11",
+          "length": 16,
           "cycles": 1,
-          "position": 10,
+          "position": 13,
           "iteration": 0,
-          "httpRequestId": "a7f3af76-8801-499c-bf99-b86c38c82483"
+          "httpRequestId": "80793d1c-233c-4beb-8d37-5ebac20204ec"
         },
         "item": {
-          "id": "ac7bba01-7780-433e-931e-08c99b15e48a",
+          "id": "338ee42a-f71f-4017-8279-4693c9a2e61a",
           "name": "DELETE task → 200",
           "request": {
             "url": {
@@ -6101,14 +7299,14 @@
             {
               "listen": "test",
               "script": {
-                "id": "b52bef0c-e8bb-4248-af55-23eac1c0d2d0",
+                "id": "ae38ed08-7a0d-49f2-9634-a4f5cecd0f2c",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
                   "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
                   "pm.test(\"Confirms deletion\", () => pm.expect(pm.response.json().message).to.eql(\"Task deleted successfully\"));"
                 ],
-                "_lastExecutionId": "eddd5681-003e-4de9-8ee5-4df2fa8ce119"
+                "_lastExecutionId": "e37eaaa2-1441-42b2-b876-04ffd127e70e"
               }
             }
           ]
@@ -6119,7 +7317,7 @@
             "path": [
               "api",
               "tasks",
-              "7xh6LjFDJvmWRpRMysw2"
+              "a4yDY7wTY9mzkhHTuKIL"
             ],
             "host": [
               "032-muhammad-hamza-api",
@@ -6147,7 +7345,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "6f6b39ab-5bd1-473a-bbe4-d77ab33995ed",
+              "value": "0d608719-bb77-4862-b612-4f77b0ee67a4",
               "system": true
             },
             {
@@ -6169,7 +7367,7 @@
           "method": "DELETE"
         },
         "response": {
-          "id": "15f712d3-e90c-4ae6-a69f-abc6bf95809c",
+          "id": "3e93c6ac-5f0f-4ef3-b8db-4676bb06dcca",
           "status": "OK",
           "code": 200,
           "header": [
@@ -6187,11 +7385,11 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 23 Dec 2026 05:28:34 GMT"
+              "value": "Wed, 23 Dec 2026 05:58:38 GMT"
             },
             {
               "key": "Etag",
-              "value": "W/\"13d-SA1y7fKx/lgLdS4FzVRYDys+Zi4\""
+              "value": "W/\"13d-6Hc038uisG2VZZ08ugxwZT5JV5U\""
             },
             {
               "key": "Server",
@@ -6215,7 +7413,7 @@
             },
             {
               "key": "X-Vercel-Id",
-              "value": "sin1::iad1::hf626-1798003714042-0ad55148fcda"
+              "value": "sin1::iad1::2ljdw-1798005517365-71785f628c41"
             }
           ],
           "stream": {
@@ -6274,26 +7472,26 @@
               34,
               58,
               34,
-              55,
-              120,
-              104,
-              54,
-              76,
-              106,
-              70,
-              68,
-              74,
-              118,
-              109,
-              87,
-              82,
-              112,
-              82,
-              77,
+              97,
+              52,
               121,
-              115,
+              68,
+              89,
+              55,
               119,
-              50,
+              84,
+              89,
+              57,
+              109,
+              122,
+              107,
+              104,
+              72,
+              84,
+              117,
+              75,
+              73,
+              76,
               34,
               44,
               34,
@@ -6396,15 +7594,15 @@
               48,
               53,
               58,
-              50,
+              53,
               56,
               58,
               50,
-              54,
+              57,
               46,
-              56,
-              51,
-              55,
+              50,
+              50,
+              54,
               90,
               34,
               44,
@@ -6525,15 +7723,15 @@
               48,
               53,
               58,
-              50,
+              53,
               56,
               58,
               51,
-              49,
+              52,
               46,
+              57,
+              57,
               50,
-              50,
-              49,
               90,
               34,
               125,
@@ -6541,10 +7739,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 1059,
+          "responseTime": 945,
           "responseSize": 317
         },
-        "id": "ac7bba01-7780-433e-931e-08c99b15e48a",
+        "id": "338ee42a-f71f-4017-8279-4693c9a2e61a",
         "assertions": [
           {
             "assertion": "Status code is 200",
@@ -6562,15 +7760,15 @@
       },
       {
         "cursor": {
-          "ref": "c6982546-5a39-4cfd-b25f-855175c1df07",
-          "length": 13,
+          "ref": "6b09a578-6db9-444e-aa05-b33ff2a2c44c",
+          "length": 16,
           "cycles": 1,
-          "position": 11,
+          "position": 14,
           "iteration": 0,
-          "httpRequestId": "86d8d3be-c700-4e6f-9eed-5e9860a3d960"
+          "httpRequestId": "ca136c91-feb0-4370-8055-de8d8d53b76b"
         },
         "item": {
-          "id": "30543b93-a3cc-4340-82bd-75529c68069a",
+          "id": "9a90e4ed-839a-4e24-bfa3-dab0550a4fca",
           "name": "GET deleted task → 404",
           "request": {
             "url": {
@@ -6592,13 +7790,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "7145996b-e752-4a9b-95ca-711abebca543",
+                "id": "a9d91188-8c05-452f-aac2-93129c38ab66",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status code is 404\", () => pm.response.to.have.status(404));",
                   "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
                 ],
-                "_lastExecutionId": "c2793377-3ecf-4a54-bb89-405bd3703b4c"
+                "_lastExecutionId": "a9a10bcc-ab98-4a5c-83f9-bdf7fb1a639a"
               }
             }
           ]
@@ -6609,7 +7807,7 @@
             "path": [
               "api",
               "tasks",
-              "7xh6LjFDJvmWRpRMysw2"
+              "a4yDY7wTY9mzkhHTuKIL"
             ],
             "host": [
               "032-muhammad-hamza-api",
@@ -6637,7 +7835,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "f376e888-f20c-4031-932d-0f715ce53216",
+              "value": "1b67f7df-d98e-4f2e-b9e4-b1068e92b959",
               "system": true
             },
             {
@@ -6659,7 +7857,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "10748987-8fe9-4471-b9a1-ed08252b5aef",
+          "id": "f11582eb-369b-4f1b-9c6d-b37fa9a2427f",
           "status": "Not Found",
           "code": 404,
           "header": [
@@ -6681,7 +7879,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 23 Dec 2026 05:28:35 GMT"
+              "value": "Wed, 23 Dec 2026 05:58:38 GMT"
             },
             {
               "key": "Etag",
@@ -6709,7 +7907,7 @@
             },
             {
               "key": "X-Vercel-Id",
-              "value": "sin1::iad1::gh742-1798003715134-d3618fe65cb8"
+              "value": "sin1::iad1::brqvd-1798005518329-4369a4b2cd65"
             }
           ],
           "stream": {
@@ -6746,10 +7944,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 663,
+          "responseTime": 623,
           "responseSize": 28
         },
-        "id": "30543b93-a3cc-4340-82bd-75529c68069a",
+        "id": "9a90e4ed-839a-4e24-bfa3-dab0550a4fca",
         "assertions": [
           {
             "assertion": "Status code is 404",
@@ -6763,15 +7961,15 @@
       },
       {
         "cursor": {
-          "ref": "b63e71e4-4ae5-43a2-bb59-6945b2aa08ba",
-          "length": 13,
+          "ref": "ab3060e1-a7f5-42b3-aa6d-5374820886d8",
+          "length": 16,
           "cycles": 1,
-          "position": 12,
+          "position": 15,
           "iteration": 0,
-          "httpRequestId": "af54f853-f29a-43d0-b945-971c5626806f"
+          "httpRequestId": "9db34a7d-c7e8-4628-9390-ec5b1a876796"
         },
         "item": {
-          "id": "13f8d10e-5c95-4c5e-bdd0-11691fa61f73",
+          "id": "9fed7274-427f-40c7-9f7e-9055d313071d",
           "name": "DELETE task (not found) → 404",
           "request": {
             "url": {
@@ -6793,13 +7991,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "34d5aa94-cc00-4133-bea8-8f9455c5a16a",
+                "id": "1bc32ec2-41fe-4196-bdc0-52185268d526",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status code is 404\", () => pm.response.to.have.status(404));",
                   "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
                 ],
-                "_lastExecutionId": "f4129d00-e711-4702-9af4-0af4fd564d52"
+                "_lastExecutionId": "89a1ab2a-8dc7-4b90-bbe2-252650ed27fb"
               }
             }
           ]
@@ -6838,7 +8036,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "61caeed6-438f-47e0-90b0-c31c48dcf0b7",
+              "value": "83ed2eb2-bdf1-4a6a-a387-946026b69568",
               "system": true
             },
             {
@@ -6860,7 +8058,7 @@
           "method": "DELETE"
         },
         "response": {
-          "id": "1bac49ff-0010-4b7a-b294-0251ff1c4686",
+          "id": "ac04257e-4c74-46ee-8db1-d275c26e677a",
           "status": "Not Found",
           "code": 404,
           "header": [
@@ -6878,7 +8076,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 23 Dec 2026 05:28:36 GMT"
+              "value": "Wed, 23 Dec 2026 05:58:39 GMT"
             },
             {
               "key": "Etag",
@@ -6906,7 +8104,7 @@
             },
             {
               "key": "X-Vercel-Id",
-              "value": "sin1::iad1::c4lf4-1798003715858-2b71d5571d9b"
+              "value": "sin1::iad1::8gzpp-1798005518977-c50147322703"
             }
           ],
           "stream": {
@@ -6943,10 +8141,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 1044,
+          "responseTime": 622,
           "responseSize": 28
         },
-        "id": "13f8d10e-5c95-4c5e-bdd0-11691fa61f73",
+        "id": "9fed7274-427f-40c7-9f7e-9055d313071d",
         "assertions": [
           {
             "assertion": "Status code is 404",
@@ -6960,7 +8158,7 @@
       }
     ],
     "transfers": {
-      "responseTotal": 3851
+      "responseTotal": 4392
     },
     "failures": [],
     "error": null
