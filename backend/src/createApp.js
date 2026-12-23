@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
 import { config } from "./config/env.js";
-import { isFirebaseConfigured } from "./config/firebase.js";
+import { getFirebaseMode, isFirebaseConfigured } from "./config/firebase.js";
 import { createTaskRouter } from "./routes/taskRoutes.js";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
 import { requestLogger } from "./middleware/requestLogger.js";
@@ -46,6 +46,8 @@ export function createApp({ taskRepository, logRequests = true }) {
     res.status(ok ? 200 : 503).json({
       status: ok ? "ok" : "degraded",
       database,
+      provider: "Firebase Firestore",
+      connection: { admin: "Firebase Admin SDK", web: "Firebase JS SDK" }[getFirebaseMode()] ?? null,
       timestamp: new Date().toISOString(),
     });
   });

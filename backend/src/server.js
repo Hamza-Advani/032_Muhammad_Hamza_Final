@@ -1,16 +1,22 @@
+import express from "express";
 import { config } from "./config/env.js";
-import { isFirebaseConfigured } from "./config/firebase.js";
-import { createApp } from "./app.js";
+import { getFirebaseMode } from "./config/firebase.js";
+import { createApp } from "./createApp.js";
 import { firestoreTaskRepository } from "./repositories/taskRepository.js";
 
-const app = createApp({ taskRepository: firestoreTaskRepository });
+const app = express();
+app.disable("x-powered-by");
+app.use(createApp({ taskRepository: firestoreTaskRepository }));
 
-app.listen(config.port, () => {
-  console.log(`Student Task Tracker API running on port ${config.port}`);
-  console.log(`Allowed frontend origins: ${config.frontendUrls.join(", ")}`);
-  if (!isFirebaseConfigured()) {
-    console.warn(
-      "WARNING: Firebase credentials are missing. Task endpoints will return 500 until FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL and FIREBASE_PRIVATE_KEY are set."
-    );
-  }
-});
+// On Vercel the exported app is invoked per request; everywhere else (local, Render) start a server.
+if (!process.env.VERCEL) {
+  app.listen(config.port, () => {
+    console.log(`Student Task Tracker API running on port ${config.port}`);
+    console.log(`Allowed frontend origins: ${config.frontendUrls.join(", ")}`);
+    const mode = getFirebaseMode();
+    if (mode) console.log(`Firestore connection: ${mode === "admin" ? "Firebase Admin SDK" : "Firebase JS SDK (web API key)"}`);
+    else console.warn("WARNING: Firebase credentials are missing. Task endpoints will return 500 until they are set in .env");
+  });
+}
+
+export default app;

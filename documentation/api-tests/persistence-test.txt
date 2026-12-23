@@ -1,0 +1,10 @@
+Persistence test — data survives a backend restart
+Date: 2026-12-23 05:19 UTC
+Database: Firebase Firestore, project lab-final-e746a, collection "tasks"
+
+1. Created 6 tasks with POST /api/tasks -> 201 x6
+2. GET /api/tasks before restart -> 6 tasks: 5EGD6tjMFtP54nx91h2t, BVeqQ1CIrcRtMZDJNH5y, IjTu78U6tI65JJjMIvqE, KIu1e74A3a7EfLckaYZd, ifV0MqVlXKlpBXZF54XJ, l9e1T0BH9xfSnENO4zLw
+3. Stopped the Node.js server process; GET /api/tasks -> connection refused (server down)
+4. Started the server again (node src/server.js)
+5. GET /api/tasks after restart -> the same 6 tasks with the same Firestore document IDs
+Result: PASS — records are stored in the cloud database, not in server memory.

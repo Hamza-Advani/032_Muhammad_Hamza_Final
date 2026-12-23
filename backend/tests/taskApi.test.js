@@ -1,7 +1,7 @@
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import request from "supertest";
-import { createApp } from "../src/app.js";
+import { createApp } from "../src/createApp.js";
 
 // In-memory stand-in for Firestore so routing, validation and status codes can be tested offline.
 function createMemoryRepository() {
