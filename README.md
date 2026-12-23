@@ -7,9 +7,10 @@ Full-stack CRUD web application built for the **Web Technologies Lab — Final T
 | **Student** | Muhammad Hamza |
 | **Roll No** | 032 |
 | **Option** | A — Student Task Tracker |
-| **Stack** | React (Vite) · Node.js + Express · Firebase Firestore · Vercel + Render |
-| **Live App** | _added after deployment_ |
-| **Live API** | _added after deployment_ |
+| **Stack** | React (Vite) · Node.js + Express · Firebase Firestore · Vercel (frontend and backend as separate projects) |
+| **GitHub** | https://github.com/Hamza-Advani/032_Muhammad_Hamza_Final |
+| **Live App** | https://032-muhammad-hamza-final.vercel.app |
+| **Live API** | https://032-muhammad-hamza-api.vercel.app |
 
 ## Features
 
@@ -101,5 +102,8 @@ npm run dev               # http://localhost:5173
 
 ## Deployment
 
-- **Backend → Render:** new Blueprint from this repository (uses `render.yaml`), then set the environment variables above.
-- **Frontend → Vercel:** root directory `frontend`, framework Vite, environment variable `VITE_API_URL` = Render API URL.
+The frontend and backend are deployed as **two separate Vercel projects** from this repository; every push to `main` redeploys both.
+
+- **Backend → Vercel project `032-muhammad-hamza-api`:** root directory `backend`, framework Express (entry `src/server.js` exports the app). Environment variables: `FIREBASE_PROJECT_ID`, `FIREBASE_API_KEY` (or the service-account variables), `FRONTEND_URL`.
+- **Frontend → Vercel project `032-muhammad-hamza-final`:** root directory `frontend`, framework Vite. Environment variable: `VITE_API_URL=https://032-muhammad-hamza-api.vercel.app`.
+- **Alternative backend host → Render:** `render.yaml` is a ready Blueprint (New → Blueprint → this repository), using the same environment variables.
