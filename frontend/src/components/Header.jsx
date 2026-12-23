@@ -10,9 +10,11 @@ export default function Header({ onAddTask, pendingCount }) {
           <div>
             <h1 className="brand__title">Student Task Tracker</h1>
             <p className="brand__subtitle">
-              {pendingCount === 0
-                ? "You're all caught up"
-                : `${pendingCount} task${pendingCount === 1 ? "" : "s"} waiting for you`}
+              {pendingCount === null
+                ? "Plan, prioritise and finish your coursework"
+                : pendingCount === 0
+                  ? "You're all caught up"
+                  : `${pendingCount} task${pendingCount === 1 ? "" : "s"} waiting for you`}
             </p>
           </div>
         </div>

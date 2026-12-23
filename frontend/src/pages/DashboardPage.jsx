@@ -73,7 +73,7 @@ export default function DashboardPage() {
 
   return (
     <div className="app">
-      <Header onAddTask={openCreate} pendingCount={counts.Pending} />
+      <Header onAddTask={openCreate} pendingCount={loading || error ? null : counts.Pending} />
 
       <main className="container main">
         {!loading && !error && <DashboardStats tasks={tasks} />}

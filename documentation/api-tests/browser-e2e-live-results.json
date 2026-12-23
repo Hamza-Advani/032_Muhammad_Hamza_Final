@@ -1,0 +1,102 @@
+{
+  "appUrl": "https://032-muhammad-hamza-final.vercel.app",
+  "results": [
+    {
+      "name": "Loading state is shown while tasks load",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Add form shows validation errors for empty/invalid fields",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Add task (create via POST)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Pending counter reflects pending tasks",
+      "ok": true,
+      "detail": "pending = 7"
+    },
+    {
+      "name": "One-click toggle marks a task Done and updates the counter",
+      "ok": true,
+      "detail": "pending 7 -> 6"
+    },
+    {
+      "name": "Toggle back to Pending",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Filter: Pending tab hides Done tasks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Filter: Done tab shows only Done tasks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Search filters by title/description",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Edit task (pre-filled form, update via PUT)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Delete asks for confirmation, Cancel keeps the task",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Delete removes the task (DELETE)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Data persists after page refresh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Friendly error when the API call fails",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Responsive layout: tablet (820px) has no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Responsive layout: mobile (390px) has no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "No unexpected browser console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "No unexpected failed network requests",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "failedRequests": [
+    "GET https://032-muhammad-hamza-api.vercel.app/api/tasks net::ERR_FAILED"
+  ],
+  "at": "2026-12-23T05:37:01.534Z"
+}
