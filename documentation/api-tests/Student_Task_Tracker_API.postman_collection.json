@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "Student Task Tracker API — 032 Muhammad Hamza",
+    "name": "Student Task Tracker API — Muhammad Hamza (2622-4CS-032)",
     "description": "CRUD lifecycle and error cases for /api/tasks. Run in order: the create request stores {{taskId}} for the following requests.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
@@ -209,6 +209,98 @@
           "path": [
             "api",
             "tasks"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET tasks filtered by status, priority and search → 200",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"Every result matches the filters\", () => pm.response.json().data.forEach(t => { pm.expect(t.status).to.eql(\"Pending\"); pm.expect(t.priority).to.eql(\"High\"); }));",
+              "pm.test(\"Contains the created task\", () => pm.expect(pm.response.json().data.map(t => t.id)).to.include(pm.collectionVariables.get(\"taskId\")));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks?status=Pending&priority=High&search=Postman",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks?status=Pending&priority=High&search=Postman"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET tasks with invalid filter → 400",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"Explains the filter problem\", () => pm.expect(pm.response.json().message).to.include(\"status filter\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks?status=Started",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks?status=Started"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET task statistics → 200",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"Has counts\", () => { const d = pm.response.json().data; pm.expect(d.total).to.eql(d.pending + d.done); pm.expect(d).to.have.property(\"completionRate\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks/stats",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "stats"
           ]
         }
       }
