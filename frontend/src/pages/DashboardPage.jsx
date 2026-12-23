@@ -140,7 +140,7 @@ export default function DashboardPage() {
       />
 
       <main className="container main">
-        {!loading && !error && <DashboardStats tasks={tasks} />}
+        {!loading && !error && <DashboardStats tasks={tasks} onOpenTask={(task) => setFormState({ mode: "edit", task })} />}
 
         <section className="panel" aria-label="Tasks">
           <div className="toolbar">
