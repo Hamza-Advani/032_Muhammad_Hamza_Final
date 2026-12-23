@@ -1,7 +1,8 @@
 import logo from "../assets/logo.svg";
-import { PlusIcon } from "./Icons.jsx";
+import { MoonIcon, PlusIcon, SunIcon } from "./Icons.jsx";
 
-export default function Header({ onAddTask, pendingCount }) {
+export default function Header({ onAddTask, pendingCount, theme, onToggleTheme }) {
+  const isDark = theme === "dark";
   return (
     <header className="header">
       <div className="header__inner container">
@@ -18,10 +19,21 @@ export default function Header({ onAddTask, pendingCount }) {
             </p>
           </div>
         </div>
-        <button type="button" className="btn btn--primary" onClick={onAddTask} aria-label="New task">
-          <PlusIcon />
-          <span>New task</span>
-        </button>
+        <div className="header__actions">
+          <button
+            type="button"
+            className="icon-btn icon-btn--bordered"
+            onClick={onToggleTheme}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            title={isDark ? "Light mode" : "Dark mode"}
+          >
+            {isDark ? <SunIcon /> : <MoonIcon />}
+          </button>
+          <button type="button" className="btn btn--primary" onClick={onAddTask} aria-label="New task" title="New task (N)">
+            <PlusIcon />
+            <span>New task</span>
+          </button>
+        </div>
       </div>
     </header>
   );
