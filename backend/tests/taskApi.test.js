@@ -127,3 +127,28 @@ test("unknown route -> 404 JSON", async () => {
   assert.equal(res.status, 404);
   assert.ok(res.body.message);
 });
+
+test("GET /api/tasks supports status, priority and search filters", async () => {
+  await request(app).post("/api/tasks").send(validTask);
+  await request(app).post("/api/tasks").send({ ...validTask, title: "Read notes", priority: "Low", status: "Done" });
+  assert.equal((await request(app).get("/api/tasks?status=Done")).body.count, 1);
+  assert.equal((await request(app).get("/api/tasks?priority=High")).body.count, 1);
+  assert.equal((await request(app).get("/api/tasks?search=notes")).body.data[0].title, "Read notes");
+});
+
+test("GET /api/tasks with an invalid filter -> 400", async () => {
+  const res = await request(app).get("/api/tasks?status=Started");
+  assert.equal(res.status, 400);
+  assert.match(res.body.message, /status filter/);
+});
+
+test("GET /api/tasks/stats returns counts", async () => {
+  await request(app).post("/api/tasks").send(validTask);
+  await request(app).post("/api/tasks").send({ ...validTask, status: "Done" });
+  const res = await request(app).get("/api/tasks/stats");
+  assert.equal(res.status, 200);
+  assert.equal(res.body.data.total, 2);
+  assert.equal(res.body.data.pending, 1);
+  assert.equal(res.body.data.done, 1);
+  assert.equal(res.body.data.completionRate, 50);
+});

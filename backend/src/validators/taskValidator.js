@@ -42,6 +42,31 @@ const fieldRules = {
 
 const REQUIRED_ON_CREATE = ["title", "priority", "dueDate"];
 
+/** Validates optional list filters: ?status=Pending|Done&priority=Low|Medium|High&search=text */
+export function validateListQuery(query = {}) {
+  const errors = {};
+  const filters = {};
+  const single = (value) => (Array.isArray(value) ? value[0] : value);
+
+  const status = single(query.status);
+  if (status !== undefined && status !== "") {
+    if (!STATUSES.includes(status)) errors.status = `status filter must be one of: ${STATUSES.join(", ")}`;
+    else filters.status = status;
+  }
+  const priority = single(query.priority);
+  if (priority !== undefined && priority !== "") {
+    if (!PRIORITIES.includes(priority)) errors.priority = `priority filter must be one of: ${PRIORITIES.join(", ")}`;
+    else filters.priority = priority;
+  }
+  const search = single(query.search);
+  if (typeof search === "string" && search.trim()) {
+    if (search.trim().length > 100) errors.search = "search must be at most 100 characters";
+    else filters.search = search.trim();
+  }
+
+  return Object.keys(errors).length ? { errors, filters: null } : { errors, filters };
+}
+
 function clean(field, value) {
   return typeof value === "string" ? value.trim() : value;
 }
